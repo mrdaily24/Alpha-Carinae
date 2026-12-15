@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,6 +53,19 @@ nav a {
 
 nav a:hover {
     color: #73baff;
+}
+
+nav a.login-btn {
+    padding: 8px 18px;
+    border: 1px solid #73baff;
+    color: #73baff;
+    transition: .3s;
+}
+
+nav a.login-btn:hover {
+    background: #73baff;
+    color: #05070d;
+    box-shadow: 0 0 20px #73baff66;
 }
 
 .hero {
@@ -181,6 +193,7 @@ footer {
 @media(max-width: 600px) {
     nav { padding: 0 5%; }
     nav a { margin-left: 12px; font-size: 10px; }
+    nav a.login-btn { padding: 6px 12px; }
     .logo { font-size: 16px; }
     section { padding: 75px 7%; }
 }
@@ -235,6 +248,7 @@ body::after {
         <a href="#home">HOME</a>
         <a href="#about">ABOUT</a>
         <a href="#explore">EXPLORE</a>
+        <a href="login.html" class="login-btn" id="authBtn">LOGIN</a>
     </div>
 </nav>
 
@@ -289,6 +303,17 @@ body::after {
 </footer>
 
 <script>
+const authBtn = document.getElementById("authBtn");
+if (sessionStorage.getItem("alphaUser")) {
+    authBtn.textContent = "LOGOUT";
+    authBtn.href = "#";
+    authBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        sessionStorage.removeItem("alphaUser");
+        window.location.reload();
+    });
+}
+
 const finePointer = window.matchMedia("(pointer: fine)");
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
