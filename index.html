@@ -184,6 +184,46 @@ footer {
     .logo { font-size: 16px; }
     section { padding: 75px 7%; }
 }
+/* Interactive space glow */
+body {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            450px circle at var(--mouse-x) var(--mouse-y),
+            rgba(65, 140, 255, 0.16),
+            transparent 75%
+        );
+}
+/* Distant stars */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 25% 70%, #8bbfff 99%, transparent),
+        radial-gradient(1px 1px at 45% 35%, white 99%, transparent),
+        radial-gradient(2px 2px at 65% 80%, #a6cfff 99%, transparent),
+        radial-gradient(1px 1px at 80% 15%, white 99%, transparent),
+        radial-gradient(1px 1px at 90% 60%, white 99%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        background: none;
+    }
+}
 </style>
 </head>
 
@@ -219,6 +259,7 @@ footer {
         A digital space built around curiosity, creativity,
         technology and the endless possibilities of imagination.
         This is only the beginning.
+        by Sohail.
     </p>
 </section>
 
@@ -247,5 +288,33 @@ footer {
     © 2026 ALPHA CARINAE — ALL RIGHTS RESERVED
 </footer>
 
+<script>
+const finePointer = window.matchMedia("(pointer: fine)");
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+if (finePointer.matches && !reducedMotion.matches) {
+    let ticking = false;
+
+    document.addEventListener("pointermove", (event) => {
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(() => {
+            document.body.style.setProperty(
+                "--mouse-x", event.clientX + "px"
+            );
+
+            document.body.style.setProperty(
+                "--mouse-y", event.clientY + "px"
+            );
+
+            ticking = false;
+        });
+    }, { passive: true });
+}
+</script>
 </body>
 </html>
