@@ -3,25 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | Alpha Carinae</title>
-<link rel="icon" type="image/jpeg" href="logo.jpg">
+<title>Access Gate | Alpha Carinae</title>
+<link rel="icon" type="image/webp" href="AlphaLogo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-html,
-body,
-main,
-nav,
-footer,
-div,
-h1,
-p,
-a,
-form,
-label,
-input,
-button {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -29,27 +17,26 @@ button {
 
 body {
     min-height: 100vh;
-    background: #05070d;
-    color: #ffffff;
+    background: #03060c;
+    color: #f3f7ff;
     font-family: 'Space Grotesk', Arial, sans-serif;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    --mouse-x: 50%;
-    --mouse-y: 50%;
+    --cursor-x: 50%;
+    --cursor-y: 50%;
 }
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
     pointer-events: none;
-    background: radial-gradient(
-        450px circle at var(--mouse-x) var(--mouse-y),
-        rgba(65, 140, 255, 0.16),
-        transparent 75%
-    );
+    background:
+        radial-gradient(600px circle at 20% 20%, rgba(45, 115, 255, 0.16), transparent 65%),
+        radial-gradient(520px circle at 80% 75%, rgba(125, 85, 255, 0.13), transparent 65%),
+        radial-gradient(500px circle at var(--cursor-x) var(--cursor-y), rgba(96, 185, 255, 0.18), transparent 75%);
 }
 
 body::after {
@@ -58,50 +45,61 @@ body::after {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.55;
-    background-size: 550px 550px;
+    opacity: 0.6;
+    background-size: 480px 480px;
     background-image:
-        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
-        radial-gradient(2px 2px at 25% 70%, #8bbfff 99%, transparent),
-        radial-gradient(1px 1px at 45% 35%, white 99%, transparent),
-        radial-gradient(2px 2px at 65% 80%, #a6cfff 99%, transparent),
-        radial-gradient(1px 1px at 80% 15%, white 99%, transparent),
-        radial-gradient(1px 1px at 90% 60%, white 99%, transparent);
+        radial-gradient(1.5px 1.5px at 12% 18%, #ffffff 99%, transparent),
+        radial-gradient(2px 2px at 34% 64%, #8cc8ff 99%, transparent),
+        radial-gradient(1px 1px at 56% 28%, #d8e8ff 99%, transparent),
+        radial-gradient(2px 2px at 74% 78%, #b9a4ff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 88% 24%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 22% 88%, #ffffff 99%, transparent);
 }
 
-nav {
+header {
     height: 80px;
+    padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8%;
-    border-bottom: 1px solid #ffffff12;
-    background: rgba(5, 7, 13, 0.82);
-    backdrop-filter: blur(12px);
+    background: rgba(3, 6, 12, 0.78);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(140, 195, 255, 0.12);
 }
 
-.logo {
-    font-size: 20px;
-    letter-spacing: 3px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #f3f7ff;
     font-weight: 700;
-    text-decoration: none;
-    color: #ffffff;
+    letter-spacing: 3px;
+    font-size: 18px;
 }
 
-.logo span {
-    color: #73baff;
+.brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(115, 186, 255, 0.45);
 }
 
-nav a.back-link {
-    color: #aebbd0;
+.brand span {
+    color: #69b7ff;
+}
+
+.return-link {
     text-decoration: none;
+    color: #9cb0cc;
     font-size: 12px;
-    letter-spacing: 1.5px;
-    transition: color 0.25s;
+    letter-spacing: 1.6px;
+    transition: color 0.25s ease;
 }
 
-nav a.back-link:hover {
-    color: #73baff;
+.return-link:hover {
+    color: #69b7ff;
 }
 
 main {
@@ -109,209 +107,196 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
-    background: radial-gradient(ellipse at center, #102b503b 0%, transparent 65%);
+    padding: 36px 20px;
 }
 
-.login-card {
+.gate-card {
     width: 100%;
     max-width: 420px;
-    border: 1px solid #ffffff16;
-    border-radius: 16px;
-    padding: 46px 36px;
-    background: linear-gradient(145deg, #101827, #080b12);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    animation: appear 0.8s ease;
+    padding: 40px 34px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(16, 26, 46, 0.9), rgba(7, 12, 22, 0.96));
+    border: 1px solid rgba(130, 185, 255, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    animation: cardIn 0.6s ease;
 }
 
-.login-card.shake {
-    animation: shake 0.35s ease;
+.gate-card.shake {
+    animation: pulseShake 0.35s ease;
 }
 
 .eyebrow {
-    color: #73baff;
-    letter-spacing: 4px;
-    font-size: 10px;
     text-align: center;
-    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    color: #8ccaff;
+    margin-bottom: 10px;
 }
 
-.login-card h1 {
+.gate-card h1 {
     text-align: center;
     font-size: 24px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     font-weight: 500;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
 }
 
-.alert-box {
+.notice {
     display: none;
+    align-items: flex-start;
+    gap: 10px;
     padding: 12px 14px;
-    margin-bottom: 22px;
-    border-radius: 8px;
-    font-size: 12px;
-    letter-spacing: 0.6px;
-    line-height: 1.5;
-    border-left: 3px solid transparent;
-}
-
-.alert-box.error {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    background: rgba(255, 77, 106, 0.1);
-    border-color: #ff4d6a;
-    color: #ff99aa;
-}
-
-.alert-box.success {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    background: rgba(115, 186, 255, 0.12);
-    border-color: #73baff;
-    color: #b8dcff;
-}
-
-.form-group {
     margin-bottom: 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.notice.error {
+    display: flex;
+    background: rgba(255, 82, 114, 0.12);
+    border: 1px solid rgba(255, 82, 114, 0.45);
+    color: #ff9fb0;
+}
+
+.notice.success {
+    display: flex;
+    background: rgba(105, 183, 255, 0.14);
+    border: 1px solid rgba(105, 183, 255, 0.45);
+    color: #b7dcff;
+}
+
+.field {
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
     font-size: 11px;
     letter-spacing: 2px;
-    color: #9ba9bd;
+    color: #9cb0cc;
     margin-bottom: 8px;
 }
 
-.input-wrapper {
+.pass-wrap {
     position: relative;
 }
 
 input[type="text"],
 input[type="password"] {
     width: 100%;
-    padding: 14px 16px;
-    background: #05070d;
-    border: 1px solid #ffffff1e;
-    border-radius: 8px;
-    color: #ffffff;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(3, 6, 12, 0.85);
+    color: #f3f7ff;
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.25s, box-shadow 0.25s;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input:focus {
-    border-color: #73baff;
-    box-shadow: 0 0 15px rgba(115, 186, 255, 0.15);
+    border-color: #69b7ff;
+    box-shadow: 0 0 0 3px rgba(105, 183, 255, 0.16);
 }
 
-input.input-error {
-    border-color: #ff4d6a;
-    box-shadow: 0 0 12px rgba(255, 77, 106, 0.2);
+input.invalid {
+    border-color: #ff5272;
+    box-shadow: 0 0 0 3px rgba(255, 82, 114, 0.16);
 }
 
-.field-error {
+.hint-error {
     display: none;
-    color: #ff6b83;
-    font-size: 11px;
-    letter-spacing: 0.5px;
     margin-top: 6px;
+    font-size: 11px;
+    color: #ff7b93;
 }
 
-.field-error.visible {
+.hint-error.show {
     display: block;
 }
 
-.toggle-password {
+.peek-btn {
     position: absolute;
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    background: none;
     border: none;
-    color: #73baff;
+    background: none;
+    color: #69b7ff;
     font-family: inherit;
     font-size: 10px;
     letter-spacing: 1.5px;
     cursor: pointer;
-    opacity: 0.85;
 }
 
-.toggle-password:hover {
-    opacity: 1;
-}
-
-.form-options {
+.meta-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 12px;
-    color: #9ba9bd;
-    margin-bottom: 26px;
+    color: #9cb0cc;
+    margin-bottom: 24px;
 }
 
-.remember {
+.keep-signed {
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    margin: 0;
 }
 
-.remember input[type="checkbox"] {
-    accent-color: #73baff;
-    cursor: pointer;
+.keep-signed input {
+    accent-color: #69b7ff;
 }
 
-.forgot-link {
-    color: #73baff;
+.reset-link {
     text-decoration: none;
+    color: #69b7ff;
     font-size: 11px;
     letter-spacing: 1px;
 }
 
-.forgot-link:hover {
+.reset-link:hover {
     text-decoration: underline;
 }
 
 .submit-btn {
     width: 100%;
-    padding: 15px;
-    background: transparent;
-    border: 1px solid #73baff;
-    border-radius: 8px;
-    color: #73baff;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #69b7ff;
+    background: #69b7ff;
+    color: #03060c;
     font-family: inherit;
     font-size: 12px;
-    letter-spacing: 3px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.25s ease;
 }
 
 .submit-btn:hover {
-    background: #73baff;
-    color: #05070d;
-    box-shadow: 0 0 30px #73baff66;
+    box-shadow: 0 0 28px rgba(105, 183, 255, 0.45);
+    transform: translateY(-1px);
 }
 
 footer {
-    padding: 28px;
+    padding: 26px 20px;
     text-align: center;
-    color: #68778d;
-    border-top: 1px solid #ffffff12;
+    color: #677994;
     font-size: 11px;
     letter-spacing: 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes shake {
+@keyframes pulseShake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-6px); }
     50% { transform: translateX(6px); }
@@ -319,57 +304,59 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .login-card { padding: 36px 24px; }
+    .gate-card { padding: 32px 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .login-card, .login-card.shake { animation: none; }
+    .gate-card, .gate-card.shake { animation: none; }
     body::before { background: none; }
 }
 </style>
 </head>
-
 <body>
 
-<nav>
-    <a href="index.html" class="logo">ALPHA <span>CARINAE</span></a>
-    <a href="index.html" class="back-link">← BACK TO HOME</a>
-</nav>
+<header>
+    <a href="index.html" class="brand">
+        <img src="AlphaLogo.webp" alt="Alpha Carinae Logo">
+        <span>ALPHA</span> CARINAE
+    </a>
+    <a href="index.html" class="return-link">← HOME</a>
+</header>
 
 <main>
-    <div class="login-card" id="loginCard">
-        <div class="eyebrow">MEMBER ACCESS</div>
+    <div class="gate-card" id="gateCard">
+        <div class="eyebrow">CREW AUTHENTICATION</div>
         <h1>SIGN IN</h1>
 
-        <div class="alert-box" id="alertBox" role="alert">
-            <span id="alertIcon">!</span>
-            <span id="alertText"></span>
+        <div class="notice" id="noticeBox" role="alert">
+            <span id="noticeSymbol">!</span>
+            <span id="noticeMessage"></span>
         </div>
 
-        <form id="loginForm" novalidate>
-            <div class="form-group">
-                <label for="userId">USER ID OR EMAIL</label>
-                <input type="text" id="userId" name="userId" placeholder="Enter your ID or email" autocomplete="username">
-                <div class="field-error" id="userIdError">Please enter your User ID or Email.</div>
+        <form id="authForm" novalidate>
+            <div class="field">
+                <label for="identity">USER ID OR EMAIL</label>
+                <input type="text" id="identity" name="identity" placeholder="Enter your ID or email" autocomplete="username">
+                <div class="hint-error" id="identityError">User ID or Email is required.</div>
             </div>
 
-            <div class="form-group">
-                <label for="password">PASSWORD</label>
-                <div class="input-wrapper">
-                    <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
-                    <button type="button" class="toggle-password" id="togglePassword">SHOW</button>
+            <div class="field">
+                <label for="passkey">PASSWORD</label>
+                <div class="pass-wrap">
+                    <input type="password" id="passkey" name="passkey" placeholder="Enter your password" autocomplete="current-password">
+                    <button type="button" class="peek-btn" id="peekBtn">SHOW</button>
                 </div>
-                <div class="field-error" id="passwordError">Please enter your password.</div>
+                <div class="hint-error" id="passkeyError">Password is required.</div>
             </div>
 
-            <div class="form-options">
-                <label class="remember">
+            <div class="meta-row">
+                <label class="keep-signed">
                     <input type="checkbox" name="remember"> Remember me
                 </label>
-                <a href="#" class="forgot-link" id="forgotLink">FORGOT PASSWORD?</a>
+                <a href="#" class="reset-link" id="resetLink">FORGOT PASSWORD?</a>
             </div>
 
-            <button type="submit" class="submit-btn">ENTER ↗</button>
+            <button type="submit" class="submit-btn">LAUNCH SESSION ↗</button>
         </form>
     </div>
 </main>
@@ -379,166 +366,156 @@ footer {
 </footer>
 
 <script>
-const loginCard = document.getElementById("loginCard");
-const loginForm = document.getElementById("loginForm");
-const userIdInput = document.getElementById("userId");
-const passwordInput = document.getElementById("password");
-const userIdError = document.getElementById("userIdError");
-const passwordError = document.getElementById("passwordError");
-const alertBox = document.getElementById("alertBox");
-const alertIcon = document.getElementById("alertIcon");
-const alertText = document.getElementById("alertText");
-const toggleBtn = document.getElementById("togglePassword");
-const forgotLink = document.getElementById("forgotLink");
+const gateCard = document.getElementById("gateCard");
+const authForm = document.getElementById("authForm");
+const identityInput = document.getElementById("identity");
+const passkeyInput = document.getElementById("passkey");
+const identityError = document.getElementById("identityError");
+const passkeyError = document.getElementById("passkeyError");
+const noticeBox = document.getElementById("noticeBox");
+const noticeSymbol = document.getElementById("noticeSymbol");
+const noticeMessage = document.getElementById("noticeMessage");
+const peekBtn = document.getElementById("peekBtn");
+const resetLink = document.getElementById("resetLink");
 
-const VALID_ACCOUNTS = [
+const CREW_ACCOUNTS = [
     { id: "admin", pass: "0xf9391752593" }
 ];
 
-function showAlert(type, message) {
-    alertBox.className = `alert-box ${type}`;
-    alertIcon.textContent = type === "error" ? "⚠" : "✓";
-    alertText.textContent = message;
+function setNotice(state, text) {
+    noticeBox.className = `notice ${state}`;
+    noticeSymbol.textContent = state === "error" ? "⚠" : "✓";
+    noticeMessage.textContent = text;
 }
 
-function clearErrors() {
-    alertBox.className = "alert-box";
-    userIdInput.classList.remove("input-error");
-    passwordInput.classList.remove("input-error");
-    userIdError.classList.remove("visible");
-    passwordError.classList.remove("visible");
+function resetValidation() {
+    noticeBox.className = "notice";
+    identityInput.classList.remove("invalid");
+    passkeyInput.classList.remove("invalid");
+    identityError.classList.remove("show");
+    passkeyError.classList.remove("show");
 }
 
-function triggerShake() {
-    loginCard.classList.remove("shake");
-    void loginCard.offsetWidth;
-    loginCard.classList.add("shake");
+function shakeCard() {
+    gateCard.classList.remove("shake");
+    void gateCard.offsetWidth;
+    gateCard.classList.add("shake");
 }
 
-userIdInput.addEventListener("input", () => {
-    userIdInput.classList.remove("input-error");
-    userIdError.classList.remove("visible");
+identityInput.addEventListener("input", () => {
+    identityInput.classList.remove("invalid");
+    identityError.classList.remove("show");
 });
 
-passwordInput.addEventListener("input", () => {
-    passwordInput.classList.remove("input-error");
-    passwordError.classList.remove("visible");
+passkeyInput.addEventListener("input", () => {
+    passkeyInput.classList.remove("invalid");
+    passkeyError.classList.remove("show");
 });
 
-toggleBtn.addEventListener("click", () => {
-    const isPassword = passwordInput.type === "password";
-    passwordInput.type = isPassword ? "text" : "password";
-    toggleBtn.textContent = isPassword ? "HIDE" : "SHOW";
+peekBtn.addEventListener("click", () => {
+    const hidden = passkeyInput.type === "password";
+    passkeyInput.type = hidden ? "text" : "password";
+    peekBtn.textContent = hidden ? "HIDE" : "SHOW";
 });
 
-forgotLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    showAlert("error", "Please contact the site administrator to reset your password.");
+resetLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    setNotice("error", "Contact the site administrator to reset your credentials.");
 });
 
-loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    clearErrors();
+authForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    resetValidation();
 
-    const enteredId = userIdInput.value.trim();
-    const enteredPass = passwordInput.value;
-    let hasEmptyField = false;
+    const userVal = identityInput.value.trim();
+    const passVal = passkeyInput.value;
 
-    if (!enteredId && !enteredPass) {
-        userIdInput.classList.add("input-error");
-        passwordInput.classList.add("input-error");
-        userIdError.classList.add("visible");
-        passwordError.classList.add("visible");
-        showAlert("error", "Please enter your User ID / Email and Password to continue.");
-        triggerShake();
-        userIdInput.focus();
+    if (!userVal && !passVal) {
+        identityInput.classList.add("invalid");
+        passkeyInput.classList.add("invalid");
+        identityError.classList.add("show");
+        passkeyError.classList.add("show");
+        setNotice("error", "Enter both your User ID / Email and Password.");
+        shakeCard();
+        identityInput.focus();
         return;
     }
 
-    if (!enteredId) {
-        userIdInput.classList.add("input-error");
-        userIdError.classList.add("visible");
-        showAlert("error", "User ID or Email is required.");
-        triggerShake();
-        userIdInput.focus();
-        hasEmptyField = true;
-    }
-
-    if (!enteredPass) {
-        passwordInput.classList.add("input-error");
-        passwordError.classList.add("visible");
-        if (!hasEmptyField) {
-            showAlert("error", "Password is required.");
-            passwordInput.focus();
-        }
-        triggerShake();
+    if (!userVal) {
+        identityInput.classList.add("invalid");
+        identityError.classList.add("show");
+        setNotice("error", "Please enter your User ID or Email.");
+        shakeCard();
+        identityInput.focus();
         return;
     }
 
-    if (hasEmptyField) return;
+    if (!passVal) {
+        passkeyInput.classList.add("invalid");
+        passkeyError.classList.add("show");
+        setNotice("error", "Please enter your Password.");
+        shakeCard();
+        passkeyInput.focus();
+        return;
+    }
 
-    const matchedUser = VALID_ACCOUNTS.find(
-        (acc) => acc.id.toLowerCase() === enteredId.toLowerCase() && acc.pass === enteredPass
+    const found = CREW_ACCOUNTS.find(
+        (acc) => acc.id.toLowerCase() === userVal.toLowerCase() && acc.pass === passVal
     );
 
-    if (!matchedUser) {
-        userIdInput.classList.add("input-error");
-        passwordInput.classList.add("input-error");
-        showAlert("error", "Invalid User ID or Password. Please check your credentials and try again.");
-        triggerShake();
-        passwordInput.value = "";
-        passwordInput.focus();
+    if (!found) {
+        identityInput.classList.add("invalid");
+        passkeyInput.classList.add("invalid");
+        setNotice("error", "Invalid credentials. Check your User ID and Password.");
+        shakeCard();
+        passkeyInput.value = "";
+        passkeyInput.focus();
         return;
     }
 
-    sessionStorage.setItem("alphaUser", matchedUser.id);
-    showAlert("success", "Access granted. Redirecting to Alpha Carinae Home...");
+    sessionStorage.setItem("alphaUser", found.id);
+    setNotice("success", "Authenticated. Returning to Alpha Carinae...");
 
     setTimeout(() => {
         window.location.href = "index.html";
-    }, 800);
+    }, 750);
 });
 
 const finePointer = window.matchMedia("(pointer: fine)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (finePointer.matches && !reducedMotion.matches) {
-    let ticking = false;
+    let rafId = null;
     document.addEventListener("pointermove", (event) => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-            document.body.style.setProperty("--mouse-x", `${event.clientX}px`);
-            document.body.style.setProperty("--mouse-y", `${event.clientY}px`);
-            ticking = false;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+            document.body.style.setProperty("--cursor-x", `${event.clientX}px`);
+            document.body.style.setProperty("--cursor-y", `${event.clientY}px`);
+            rafId = null;
         });
     }, { passive: true });
 }
 
-const logoImg = new Image();
-logoImg.src = "logo.jpg";
-logoImg.onload = () => {
-    const size = 128;
+const emblem = new Image();
+emblem.src = "AlphaLogo.webp";
+emblem.onload = () => {
+    const dim = 128;
     const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
+    canvas.width = dim;
+    canvas.height = dim;
     const ctx = canvas.getContext("2d");
 
     ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+    ctx.arc(dim / 2, dim / 2, dim / 2, 0, Math.PI * 2);
     ctx.closePath();
     ctx.clip();
+    ctx.drawImage(emblem, 0, 0, dim, dim);
 
-    ctx.drawImage(logoImg, 0, 0, size, size);
-
-    let link = document.querySelector("link[rel~='icon']");
-    if (!link) {
-        link = document.createElement("link");
-        link.rel = "icon";
-        document.head.appendChild(link);
+    const iconLink = document.querySelector("link[rel~='icon']");
+    if (iconLink) {
+        iconLink.type = "image/png";
+        iconLink.href = canvas.toDataURL("image/png");
     }
-    link.type = "image/png";
-    link.href = canvas.toDataURL("image/png");
 };
 </script>
 </body>
