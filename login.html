@@ -514,6 +514,32 @@ if (finePointer.matches && !reducedMotion.matches) {
         });
     }, { passive: true });
 }
+
+const logoImg = new Image();
+logoImg.src = "logo.jpg";
+logoImg.onload = () => {
+    const size = 128;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+
+    ctx.drawImage(logoImg, 0, 0, size, size);
+
+    let link = document.querySelector("link[rel~='icon']");
+    if (!link) {
+        link = document.createElement("link");
+        link.rel = "icon";
+        document.head.appendChild(link);
+    }
+    link.type = "image/png";
+    link.href = canvas.toDataURL("image/png");
+};
 </script>
 </body>
 </html>
